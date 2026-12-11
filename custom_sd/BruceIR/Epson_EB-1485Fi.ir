@@ -1,0 +1,20 @@
+filetype: IR signals file
+version: 1
+#
+name: Power_Toggle
+type: parsed
+protocol: NEC
+address: 83 55 00 00
+command: 01 00 00 00
+#
+name: Freeze
+type: parsed
+protocol: NEC
+address: 83 55 00 00
+command: 45 00 00 00
+#
+name: Blank_AV_Mute
+type: parsed
+protocol: NEC
+address: 83 55 00 00
+command: 4D 00 00 00

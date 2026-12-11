@@ -1,0 +1,50 @@
+Filetype: IR signals file
+Version: 1
+# Epson EB-1485Fi EDU Projektor
+name: Power
+type: parsed
+protocol: NEC
+address: 83 55 00 00
+command: 90 6F 00 00
+#
+name: Source_Search
+type: parsed
+protocol: NEC
+address: 83 55 00 00
+command: 94 6B 00 00
+#
+name: Freeze
+type: parsed
+protocol: NEC
+address: 83 55 00 00
+command: 92 6D 00 00
+#
+name: AV_Mute
+type: parsed
+protocol: NEC
+address: 83 55 00 00
+command: 93 6C 00 00
+#
+name: Vol_Up
+type: parsed
+protocol: NEC
+address: 83 55 00 00
+command: 96 69 00 00
+#
+name: Vol_Down
+type: parsed
+protocol: NEC
+address: 83 55 00 00
+command: 97 68 00 00
+#
+name: Menu
+type: parsed
+protocol: NEC
+address: 83 55 00 00
+command: 98 67 00 00
+#
+name: Enter
+type: parsed
+protocol: NEC
+address: 83 55 00 00
+command: 99 66 00 00

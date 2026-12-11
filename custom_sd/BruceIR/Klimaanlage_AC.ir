@@ -1,0 +1,31 @@
+Filetype: IR signals file
+Version: 1
+name: Power_Toggle
+type: parsed
+protocol: NEC
+address: 80 7F 00 00
+command: 01 FE 00 00
+#
+name: Temp_Up
+type: parsed
+protocol: NEC
+address: 80 7F 00 00
+command: 02 FD 00 00
+#
+name: Temp_Down
+type: parsed
+protocol: NEC
+address: 80 7F 00 00
+command: 03 FC 00 00
+#
+name: Mode_Cool
+type: parsed
+protocol: NEC
+address: 80 7F 00 00
+command: 04 FB 00 00
+#
+name: Fan_Speed
+type: parsed
+protocol: NEC
+address: 80 7F 00 00
+command: 05 FA 00 00
