@@ -47,69 +47,6 @@ void custom_alarm_menu() {
             tft.setTextSize(FM);
             tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
             tft.drawCentreString("ALARM!", tftWidth / 2, tftHeight / 2 - 12, 2);
-            tft.setTextSize(FP
-cat << 'EOF' > ~/patch_bruce.sh
-#!/data/data/com.termux/files/usr/bin/bash
-set -e
-cd ~/Bruce
-
-cat << 'HEX_EOF' > src/modules/others/custom_extras.h
-#pragma once
-
-void custom_alarm_menu();
-void custom_snake_game();
-HEX_EOF
-
-cat << 'CEX_EOF' > src/modules/others/custom_extras.cpp
-#include "custom_extras.h"
-#include "core/display.h"
-#include "core/mykeyboard.h"
-#include "core/settings.h"
-#include "core/utils.h"
-#include <Arduino.h>
-#include <time.h>
-
-void custom_alarm_menu() {
-    int alarmHour = 7;
-    int alarmMinute = 0;
-    bool alarmArmed = false;
-
-    while (!check(EscPress)) {
-        tft.fillScreen(bruceConfig.bgColor);
-        tft.setTextSize(FM);
-        tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
-        tft.drawCentreString("Wecker / Alarm", tftWidth / 2, 12, 1);
-
-        struct tm nowTm {};
-        getLocalTime(&nowTm, 100);
-
-        char nowBuf[16];
-        snprintf(nowBuf, sizeof(nowBuf), "Jetzt: %02d:%02d", nowTm.tm_hour, nowTm.tm_min);
-        tft.setTextSize(FP);
-        tft.drawCentreString(nowBuf, tftWidth / 2, 42, 1);
-
-        char almBuf[32];
-        snprintf(
-            almBuf,
-            sizeof(almBuf),
-            "Weckzeit: %02d:%02d [%s]",
-            alarmHour,
-            alarmMinute,
-            alarmArmed ? "AKTIV" : "AUS"
-        );
-        tft.setTextSize(FM);
-        tft.drawCentreString(almBuf, tftWidth / 2, 70, 1);
-
-        tft.setTextSize(FP);
-        tft.drawCentreString("OK: Aktiv/Aus | +15m / +1h", tftWidth / 2, 104, 1);
-        tft.drawCentreString("ESC: Zurueck", tftWidth / 2, 122, 1);
-
-        if (alarmArmed && nowTm.tm_hour == alarmHour && nowTm.tm_min == alarmMinute && nowTm.tm_sec < 10) {
-            alarmArmed = false;
-            tft.fillScreen(bruceConfig.bgColor);
-            tft.setTextSize(FM);
-            tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
-            tft.drawCentreString("ALARM!", tftWidth / 2, tftHeight / 2 - 12, 2);
             tft.setTextSize(FP);
             tft.drawCentreString("Taste druecken...", tftWidth / 2, tftHeight / 2 + 16, 1);
             while (!check(AnyKeyPress)) {
