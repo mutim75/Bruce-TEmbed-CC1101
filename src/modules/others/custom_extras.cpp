@@ -96,8 +96,8 @@ void custom_snake_game() {
     int foodY = rows / 2;
 
     while (!check(EscPress)) {
-        if (check(UpArrow) && dirY != 1) { dirX = 0; dirY = -1; }
-        else if (check(DownArrow) && dirY != -1) { dirX = 0; dirY = 1; }
+        if (check(NextPress) && dirY != 1) { dirX = 0; dirY = -1; }
+        else if (check(PrevPress) && dirY != -1) { dirX = 0; dirY = 1; }
         else if (check(PrevPress) && dirX != 1) { dirX = -1; dirY = 0; }
         else if (check(NextPress) && dirX != -1) { dirX = 1; dirY = 0; }
 
