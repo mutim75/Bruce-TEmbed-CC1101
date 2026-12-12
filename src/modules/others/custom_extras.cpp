@@ -54,17 +54,17 @@ void custom_alarm_menu() {
             }
         }
 
-        if (check(SelPress) || check(OKPress)) {
+        if (check(SelPress)) {
             alarmArmed = !alarmArmed;
             delay(180);
-        } else if (check(UpArrow) || check(NextPress)) {
+        } else if (check(NextPress)) {
             alarmMinute += 15;
             if (alarmMinute >= 60) {
                 alarmMinute = 0;
                 alarmHour = (alarmHour + 1) % 24;
             }
             delay(140);
-        } else if (check(DownArrow) || check(PrevPress)) {
+        } else if (check(PrevPress)) {
             alarmHour = (alarmHour + 1) % 24;
             delay(140);
         }
